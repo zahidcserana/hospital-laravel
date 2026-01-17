@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use Shanto\Acl\Models\Resource;
+use App\Models\Role;
+use Shanto\Acl\Models\Permission;
+use Shanto\Acl\Services\RoleService;
+
+class RoleController extends Controller {
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return Response
+     */
+    public function index(Request $request) {
+        $rows = Role::select();
+        if($q = $request->q){
+            $rows = $rows->where('name','like', '%' . $q . '%');
+        }
+        $rows = $rows->paginate(30);
+        return view('acl::role.index', [
+            'rows' =>  $rows
+        ]);
+    }
+
+    /**
+     * @param RoleService $service
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function create(RoleService $service) {
+        return view('acl::role.create', [
+            'resources' => $service->groupResource(Resource::all())
+        ]);
+    }
+
+    /**
+     * @param Request $request
+     * @param RoleService $service
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function store(Request $request, RoleService $service) {
+
+        $service->validator($request->all())->validate();
+        $service->create($request->all());
+        return redirect(app()->getLocale() . '/role')->with('msg', 'Role created successfully!');
+    }
+
+    /**
+     * @param $id
+     * @param RoleService $service
+     * @return \Illuminate\Contracts\View\Factory|\Illuminate\View\View
+     */
+    public function edit($id, RoleService $service) {        
+        return view('acl::role.edit', [
+            'id' => $id,
+            'role' => Role::find($id),
+            'resources' => $service->groupResource(Resource::all()),
+            'permissions' => $service->getPermissionArray(Permission::role($id)->get())
+        ]);
+    }
+
+    /**
+     * @param $id
+     * @param RoleService $service
+     * @param Request $request
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function update($id, RoleService $service, Request $request) {        
+        $service->validator($request->all(), $id)->validate();
+        $service->update($id, $request->all());
+        return redirect(app()->getLocale() . '/role')->with('msg', 'Role updated successfully!');
+    }
+
+    /**
+     * @param $id
+     * @return \Illuminate\Http\RedirectResponse
+     * @throws \Exception
+     */
+    public function destroy($id) {
+        if($id==1){
+            return redirect(app()->getLocale() . '/role')->with('msg', 'Sorry! developer role is not removable.');
+        }
+        Role::destroy($id);
+        Permission::where('role_id', '=', $id)->delete();
+        return redirect(app()->getLocale() . '/role')->with('msg', 'Role removed successfully!');
+    }
+
+}

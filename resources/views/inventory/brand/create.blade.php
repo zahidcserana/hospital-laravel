@@ -1,0 +1,87 @@
+@extends('layouts.master')
+@section('content')
+<!-- Start Content-->
+<div class="container-fluid">
+    <!-- start page title -->
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box">
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="{{ url('/dashboard') }}">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="javascript: void(0);">Settings</a></li>
+                        <li class="breadcrumb-item"><a href="{{ url('/brand') }}">Brands</a></li>
+                        <li class="breadcrumb-item active">Create Brand</li>
+                    </ol>
+                </div>
+                <h4 class="page-title">Brands</h4>
+            </div>
+        </div>
+    </div>
+    <!-- end page title -->
+</div> <!-- container -->
+<div class="container-fluid">
+    <!-- CRUD Messages -->
+    @include('layouts.msg')
+    <!-- Main row -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary">
+                    <h3 class="card-title text-light"><i class="fa fa-cog" aria-hidden="true"></i> Create Brand</h3>
+                </div>
+                <div class="card-body">
+                    <form class="border border-secondary p-4 rounded-lg row justify-content-between" id="createform" method="POST" action="{{ url('brand') }}" enctype="multipart/form-data" autocomplete="off">
+                        @csrf
+
+                        <div class="form-group col-md-6">
+                            <label for="name">Brand Name <span class="text-danger">*</span></label>
+
+                            <input id="name" type="text" placeholder="Brand Name *" class="form-control{{ $errors->has('name') ? ' is-invalid' : '' }}" name="name" value="{{ old('name') }}" required autofocus autocomplete="off">
+
+                            @if ($errors->has('name'))
+                                <span class="text-danger" role="alert">
+                                        <strong>{{ $errors->first('name') }}</strong>
+                                    </span>
+                            @endif
+                        </div>
+                        @if(has_access('BrandController@store'))
+                        <div class="form-group col-md-12 mt-2">
+                            <button type="submit" class="btn btn-primary" id="btnSubmit">
+                                <i class="fa fa-floppy-o" aria-hidden="true"></i> Save
+                            </button>
+                        </div>
+                        @endif
+                    </form>
+                </div>
+            </div>
+            <!-- /.card -->
+        </div>
+    </div>
+    <!-- /.row (main row) -->
+</div><!-- /.container-fluid -->
+@endsection
+@section('script-bottom')
+<script type="text/javascript">
+    $(function() {
+        /*
+        *  prevent multiple form submit
+        */
+
+        $("#btnSubmit").on('click', function (event) {
+            event.preventDefault();
+            var el = $(this);
+            el.prop('disabled', true);
+            $('#createform').submit();
+            setTimeout(function(){el.prop('disabled', false); }, 3000);
+        });
+    });
+</script>
+@endsection
+
+
+
+
+
+
+

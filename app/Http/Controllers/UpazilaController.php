@@ -1,0 +1,97 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Upazila;
+use Illuminate\Http\Request;
+
+class UpazilaController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        //
+    }
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function getUpazilas(Request $request)
+    {
+        $upazila_data = Upazila::all()->where('district_id', $request->district_id);
+
+        return response()->json(array('data'=>$upazila_data));
+
+    }
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        //
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Upazila  $upazila
+     * @return \Illuminate\Http\Response
+     */
+    public function show(Upazila $upazila)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Upazila  $upazila
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(Upazila $upazila)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Upazila  $upazila
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, Upazila $upazila)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \App\Upazila  $upazila
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy(Upazila $upazila)
+    {
+        //
+    }
+}
